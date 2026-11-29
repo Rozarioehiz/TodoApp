@@ -15,7 +15,7 @@ public class TodoServiceImpl implements TodoService{
     @Override
     public TodoResponse createTodo(TodoRequest request){
         Todo todo = new Todo();
-        TodoMapper.createTodo(todo,request);
+        TodoMapper.createTodo(todo ,request);
         todoRepository.save(todo);
 
         TodoResponse response = new TodoResponse();
@@ -26,8 +26,17 @@ public class TodoServiceImpl implements TodoService{
 
 
     @Override
-    public TodoResponse viewAllTodos(TodoRequest request, String id){
-        Todo todo = todoRepository.FindById(id).orElseT"todo not found"))
+    public TodoResponse viewTodo(String id) {
+
+        Todo todo = todoRepository.findById(id)
+                .orElseThrow(() ->
+                        new TodoNotFound("Todo not found"));
+
+        TodoResponse response = new TodoResponse();
+
+        TodoMapper.viewTodo(todo, response);
+
+        return response;
     }
 
 

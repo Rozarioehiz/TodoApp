@@ -1,5 +1,5 @@
 package com.todo.exceptions;
 
-public class TodoNotFound extends Exception{
+public class TodoNotFound extends  RuntimeException {
   public TodoNotFound(String message){super(message);}
 }

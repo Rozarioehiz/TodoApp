@@ -5,8 +5,7 @@ import com.todo.dtos.request.TodoRequest;
 import com.todo.dtos.response.TodoResponse;
 
 public class TodoMapper {
-   public static void createTodo(TodoRequest request){
-       Todo todo = new Todo();
+   public static void createTodo( Todo todo, TodoRequest request){
        todo.setTitle(request.getTitle());
        todo.setDescription(request.getDescription());
 
@@ -18,5 +17,15 @@ public class TodoMapper {
        response.setTitle(todo.getTitle());
    }
 
-   public
+
+    public static void viewTodo(Todo todo, TodoResponse response) {
+       response.setId(todo.getId());
+       response.setCompleted(true);
+       response.setTitle(todo.getTitle());
+       response.setDescription(todo.getDescription());
+
+
+    }
+
+
 }

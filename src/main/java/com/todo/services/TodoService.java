@@ -11,9 +11,5 @@ import java.util.List;
 public interface TodoService {
     TodoResponse createTodo(TodoRequest request);
 
-    TodoResponse viewTodo(TodoRequest request, String id);
-
-    TodoResponse updateTodo( String id);
-
-    TodoResponse deleteTodo(String id);
+    TodoResponse viewTodo(String id);
 }
