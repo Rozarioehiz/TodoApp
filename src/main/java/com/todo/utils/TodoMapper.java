@@ -28,4 +28,12 @@ public class TodoMapper {
     }
 
 
+    public static void updateTodo(Todo todo, TodoResponse response) {
+       response.setDescription(todo.getDescription());
+       response.setTitle(todo.getTitle());
+       response.setCompleted(true);
+       response.setId(todo.getId());
+
+
+    }
 }

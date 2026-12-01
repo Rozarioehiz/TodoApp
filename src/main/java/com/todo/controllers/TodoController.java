@@ -1,41 +1,49 @@
-//package com.todo.controllers;
-//
-//
-//import com.todo.data.models.Todo;
-//import com.todo.dtos.response.ApiResponse;
-//import com.todo.services.TodoService;
-//import org.springframework.beans.factory.annotation.Autowired;
-//import org.springframework.http.HttpStatus;
-//import org.springframework.http.ResponseEntity;
-//import org.springframework.web.bind.annotation.GetMapping;
-//import org.springframework.web.bind.annotation.PostMapping;
-//import org.springframework.web.bind.annotation.RequestMapping;
-//import org.springframework.web.bind.annotation.RestController;
-//
-//import java.util.List;
-//
-//@RestController
-//@RequestMapping("api/todos")
-//public class TodoController {
-// @Autowired
-//    private TodoService todoService;
-//
-// @GetMapping
-//    public ResponseEntity<List<Todo>> getAll(){
-//     return  new ResponseEntity<>(todoService.getAll(), HttpStatus.OK );
-// }
-//
-//
-// @GetMapping("/{id}")
-//    public ResponseEntity<?>getById(new ApiResponse String id){
-//     try{
-//         return new ResponseEntity<>(todoService.getById(id),HttpStatus.OK);
-//     }catch(Exception e){
-//         return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
-//     }
-// }
-//
-// @PostMapping
-//    public ResponseEntity<Todo> create()
-//
-//}
+package com.todo.controllers;
+
+
+import com.todo.dtos.request.TodoRequest;
+import com.todo.dtos.response.TodoResponse;
+import com.todo.services.TodoService;
+import lombok.AllArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/todos")
+@AllArgsConstructor
+
+public class TodoController {
+
+    private final TodoService todoService;
+
+    @PostMapping("/creatTodo")
+   private ResponseEntity<TodoResponse> createTodo(@RequestBody TodoRequest request) {
+        TodoResponse response = todoService.createTodo(request);
+        return ResponseEntity.ok(response);
+
+    }
+
+    @PutMapping("/updateTodo")
+    private ResponseEntity<TodoResponse> updateTodo(@RequestParam String id){
+        TodoResponse response = todoService.updateTodo(id);
+        return  ResponseEntity.ok(response);
+
+    }
+
+    @GetMapping("/viewTodo")
+    private ResponseEntity<TodoResponse> viewTodo( @RequestParam String id){
+        TodoResponse response = todoService.viewTodo(id);
+        return ResponseEntity.ok(response);
+    }
+
+
+    @DeleteMapping("/deleteTodo")
+    private ResponseEntity<TodoResponse>deleteTodo(@RequestParam String id){
+        TodoResponse response = todoService.deleteTodo(id);
+        return ResponseEntity.ok(response);
+    }
+
+
+
+
+}

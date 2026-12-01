@@ -12,4 +12,8 @@ public interface TodoService {
     TodoResponse createTodo(TodoRequest request);
 
     TodoResponse viewTodo(String id);
+
+    TodoResponse updateTodo(String id);
+
+    TodoResponse deleteTodo(String id);
 }
